@@ -1,0 +1,58 @@
+{
+  "workflow_type": "single_agent",
+  "created_at": "2026-01-21T00:00:00Z",
+  "agents": [
+    {
+      "agent_id": "6971116cd6d0dcaec1118a3c",
+      "name": "Knowledge Search Agent",
+      "type": "single",
+      "has_knowledge_base": true,
+      "rag_id": "6971115857f90ab8a46ea95d",
+      "rag_name": "pdfknowledgebaseru1x",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "response_schema_file": "response_schemas/knowledge_search_agent_response.json"
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "6971115857f90ab8a46ea95d",
+      "rag_name": "pdfknowledgebaseru1x",
+      "name": "PDF Knowledge Base",
+      "description": "Knowledge base for searching and analyzing PDF documents with cross-document capabilities"
+    }
+  ],
+  "workflow_nodes": [
+    {
+      "id": "user_input",
+      "type": "Input",
+      "label": "User Query",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "knowledge_search_agent",
+      "type": "Agent",
+      "label": "Knowledge Search Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6971116cd6d0dcaec1118a3c"
+    },
+    {
+      "id": "response_output",
+      "type": "Output",
+      "label": "Search Results",
+      "nodeCategory": "end"
+    }
+  ],
+  "workflow_edges": [
+    {
+      "source": "user_input",
+      "target": "knowledge_search_agent"
+    },
+    {
+      "source": "knowledge_search_agent",
+      "target": "response_output"
+    }
+  ]
+}

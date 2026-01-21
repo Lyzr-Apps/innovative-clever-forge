@@ -1,0 +1,54 @@
+{
+  "agent_name": "Knowledge Search Agent",
+  "agent_id": "6971116cd6d0dcaec1118a3c",
+  "agent_purpose": "research",
+  "description": "Returns search results with answer, source citations (document, page, quote), cross-document synthesis, confidence score, and information_found flag",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "answer": "string",
+      "sources": [
+        "any"
+      ],
+      "cross_document_synthesis": "string",
+      "confidence": "number",
+      "information_found": "boolean"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "answer": "No information regarding key methodologies in machine learning was found in the knowledge base documents.",
+      "sources": [],
+      "cross_document_synthesis": "",
+      "confidence": 0.0,
+      "information_found": false
+    },
+    "metadata": {
+      "agent_name": "Knowledge Search Agent",
+      "timestamp": "2024-06-18T07:55:46Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-21T17:49:20.507091",
+  "test_message_used": "Research a sample topic for testing",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "answer": "No information regarding key methodologies in machine learning was found in the knowledge base documents.",
+      "sources": [],
+      "cross_document_synthesis": "",
+      "confidence": 0.0,
+      "information_found": false
+    },
+    "metadata": {
+      "agent_name": "Knowledge Search Agent",
+      "timestamp": "2024-06-18T07:55:46Z"
+    }
+  },
+  "test_passed": true
+}
